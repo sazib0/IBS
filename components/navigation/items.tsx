@@ -9,8 +9,8 @@ import {
   Workflow,
   DollarSign,
   Package,
-  PuzzlePiece,
   MessageSquareMore,
+  Award,
 } from "lucide-react";
 
 export const navigationItems = [
@@ -133,7 +133,7 @@ export const navigationItems = [
       },
       {
         label: "Integrations",
-        icon: PuzzlePiece,
+        icon: Award,
         href: "/integrations",
       },
       {

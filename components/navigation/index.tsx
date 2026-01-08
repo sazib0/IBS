@@ -11,43 +11,53 @@ import { LayoutDashboard } from "lucide-react";
 export default function Navigation() {
   const pathname = usePathname();
 
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+    return pathname.startsWith(href);
+  };
+
   return (
-    <div className="space-y-4 py-4 flex flex-col h-full bg-background border-r">
-      <div className="px-3 py-2 flex-1">
-        <div className="flex items-center pl-3 mb-8">
-          <LayoutDashboard className="h-6 w-6" />
-          <h1 className="text-xl font-bold ml-2">IBS</h1>
-        </div>
-        <ScrollArea className="h-[calc(100vh-8rem)] px-1">
-          <div className="space-y-1">
-            {navigationItems.map((item) => (
-              <div key={item.title}>
-                {item.title && (
-                  <h2 className="mb-2 px-4 text-sm font-semibold tracking-tight text-muted-foreground">
-                    {item.title}
-                  </h2>
-                )}
-                {item.items.map((item) => (
-                  <Button
-                    key={item.href}
-                    asChild
-                    variant={pathname === item.href ? "secondary" : "ghost"}
-                    className={cn(
-                      "w-full justify-start",
-                      pathname === item.href && "bg-secondary"
-                    )}
-                  >
-                    <Link href={item.href}>
-                      {item.icon && <item.icon className="mr-2 h-4 w-4" />}
-                      {item.label}
-                    </Link>
-                  </Button>
-                ))}
-              </div>
-            ))}
-          </div>
-        </ScrollArea>
+    <div className="flex flex-col h-full w-64 bg-background border-r">
+      <div className="flex items-center px-6 py-6 border-b">
+        <LayoutDashboard className="h-6 w-6" />
+        <h1 className="text-xl font-bold ml-2">IBS</h1>
       </div>
+      <ScrollArea className="flex-1">
+        <div className="px-3 py-4 space-y-6">
+          {navigationItems.map((group, groupIndex) => (
+            <div key={group.title || `group-${groupIndex}`} className="space-y-1">
+              {group.title && (
+                <h2 className="mb-2 px-3 text-xs font-semibold tracking-tight text-muted-foreground uppercase">
+                  {group.title}
+                </h2>
+              )}
+              <div className="space-y-1">
+                {group.items.map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <Button
+                      key={item.href}
+                      asChild
+                      variant={active ? "secondary" : "ghost"}
+                      className={cn(
+                        "w-full justify-start",
+                        active && "bg-secondary font-medium"
+                      )}
+                    >
+                      <Link href={item.href}>
+                        {item.icon && <item.icon className="mr-2 h-4 w-4" />}
+                        {item.label}
+                      </Link>
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
     </div>
   );
 }

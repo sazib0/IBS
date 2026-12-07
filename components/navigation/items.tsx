@@ -11,55 +11,59 @@ import {
   Package,
   PuzzlePiece,
   MessageSquareMore,
+  FileText,
+  ShoppingCart,
+  Target,
+  Briefcase,
 } from "lucide-react";
 
 export const navigationItems = [
   {
     items: [
       {
-        label: "Dashboard",
+        label: "Overview",
         icon: LayoutDashboard,
         href: "/",
       },
     ],
   },
   {
-    title: "Sales & Marketing",
+    title: "Sales",
     items: [
       {
+        label: "Pipeline",
+        icon: BarChart3,
+        href: "/sales/pipeline",
+      },
+      {
         label: "Leads",
-        icon: Users,
+        icon: Target,
         href: "/sales/leads",
       },
       {
-        label: "Campaigns",
-        icon: LineChart,
-        href: "/sales/campaigns",
+        label: "Orders",
+        icon: ShoppingCart,
+        href: "/sales/orders",
       },
       {
-        label: "Sales Pipeline",
-        icon: BarChart3,
-        href: "/sales/pipeline",
+        label: "Invoices",
+        icon: FileText,
+        href: "/sales/invoices",
       },
     ],
   },
   {
-    title: "Customer Management",
+    title: "Customers",
     items: [
       {
-        label: "CRM Overview",
-        icon: Building2,
-        href: "/customers/overview",
-      },
-      {
-        label: "Customer Profiles",
+        label: "Directory",
         icon: Users,
-        href: "/customers/profiles",
+        href: "/customers/directory",
       },
       {
-        label: "Support Tickets",
+        label: "Support",
         icon: MessageSquareMore,
-        href: "/customers/tickets",
+        href: "/customers/support",
       },
     ],
   },
@@ -67,79 +71,49 @@ export const navigationItems = [
     title: "Operations",
     items: [
       {
-        label: "Workflow Management",
-        icon: Workflow,
-        href: "/operations/workflow",
-      },
-      {
-        label: "Project Management",
-        icon: LayoutDashboard,
+        label: "Projects",
+        icon: Briefcase,
         href: "/operations/projects",
       },
       {
-        label: "Resource Allocation",
-        icon: Users,
-        href: "/operations/resources",
-      },
-    ],
-  },
-  {
-    title: "Finance & Accounting",
-    items: [
-      {
-        label: "Invoicing",
-        icon: DollarSign,
-        href: "/finance/invoicing",
-      },
-      {
-        label: "Budgeting",
-        icon: DollarSign,
-        href: "/finance/budgeting",
-      },
-      {
-        label: "Financial Reports",
-        icon: LineChart,
-        href: "/finance/reports",
-      },
-    ],
-  },
-  {
-    title: "Inventory & Supply Chain",
-    items: [
-      {
-        label: "Inventory Management",
+        label: "Inventory",
         icon: Package,
-        href: "/inventory/management",
+        href: "/operations/inventory",
       },
       {
-        label: "Supplier Management",
+        label: "Suppliers",
         icon: Building2,
-        href: "/inventory/suppliers",
-      },
-      {
-        label: "Order Fulfillment",
-        icon: Package,
-        href: "/inventory/orders",
+        href: "/operations/suppliers",
       },
     ],
   },
   {
-    title: "Other",
+    title: "Reports",
     items: [
       {
-        label: "Analytics & Insights",
+        label: "Analytics",
         icon: LineChart,
-        href: "/analytics",
+        href: "/reports/analytics",
+      },
+      {
+        label: "Finance",
+        icon: DollarSign,
+        href: "/reports/finance",
+      },
+    ],
+  },
+  {
+    title: "System",
+    items: [
+      {
+        label: "Settings",
+        icon: Settings,
+        href: "/settings",
       },
       {
         label: "Integrations",
         icon: PuzzlePiece,
         href: "/integrations",
-      },
-      {
-        label: "Settings",
-        icon: Settings,
-        href: "/settings",
       },
       {
         label: "Support",
